@@ -1,0 +1,953 @@
+/* ========================================
+   1. Google Font
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+
+
+/* ========================================
+   2. Global Settings
+======================================== */
+
+
+:root {
+    --primary: #0563a8;
+    --primary-dark: #04558f;
+    --primary-light: #eaf5ff;
+
+    --text-main: #202b38;
+    --text-secondary: #596574;
+
+    --background: #f5f8fc;
+    --surface: #ffffff;
+    --border: #e5ebf1;
+
+    --footer-bg: #182433;
+
+    --shadow-sm: 0 3px 12px rgba(20, 45, 70, 0.05);
+    --shadow-md: 0 10px 28px rgba(20, 45, 70, 0.09);
+
+    --radius: 14px;
+
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-main);
+
+    font-family: "Vazirmatn", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+
+    min-width: 320px;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+
+/* ========================================
+   3. Header
+======================================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+    padding: 18px 8%;
+
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035);
+}
+
+/* Logo */
+
+.logo a {
+    color: var(--primary);
+
+    font-size: 22px;
+    font-weight: 800;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    letter-spacing: 0.2px;
+    transition: color var(--transition);
+}
+
+.logo a:hover {
+    color: var(--primary-dark);
+}
+
+/* Navigation */
+
+nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 26px;
+    list-style: none;
+}
+
+nav ul li a {
+    display: inline-block;
+
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+/* Language */
+
+.language {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.language span:first-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.language span[lang="en"] {
+    color: #8993a0;
+}
+
+
+/* ========================================
+   4. Home Section
+======================================== */
+
+#home {
+    min-height: 80vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 80px 20px;
+}
+
+.intro {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+/* Intro Label */
+
+.intro-label {
+    display: inline-block;
+
+    color: var(--primary);
+    background-color: var(--primary-light);
+
+    padding: 5px 17px;
+    margin-bottom: 12px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Main Heading */
+
+.intro h1 {
+    color: var(--text-main);
+
+    font-size: 38px;
+    font-weight: 800;
+
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.intro h2 {
+    color: var(--primary);
+
+    font-size: 23px;
+    font-weight: 600;
+
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.intro>p:not(.intro-label) {
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 2.1;
+
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   5. Home Buttons
+======================================== */
+
+.buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.buttons a {
+    display: inline-block;
+
+    padding: 11px 26px;
+
+    background-color: var(--primary);
+    color: #ffffff;
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.buttons a:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(8, 120, 201, 0.2);
+}
+
+.buttons a:focus-visible,
+nav a:focus-visible,
+.logo a:focus-visible {
+    outline: 3px solid rgba(8, 120, 201, 0.4);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   6. Common Section Settings
+======================================== */
+
+#about,
+#skills,
+#projects {
+    padding: 85px 8%;
+}
+
+#about,
+#projects {
+    background-color: var(--surface);
+}
+
+#skills {
+    background-color: var(--background);
+}
+
+/* Section Containers */
+
+.about-content,
+.skills-content,
+.projects-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Section Headings */
+
+.about-content h2,
+.skills-content h2,
+.projects-content h2,
+.contact-content h2 {
+    color: var(--text-main);
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Section Descriptions */
+
+.about-content>p,
+.skills-content>p,
+.projects-content>p {
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 2.1;
+
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   7. About Section
+======================================== */
+
+.about-content {
+    max-width: 850px;
+}
+
+.about-content>p {
+    text-align: justify;
+}
+
+.about-content h3 {
+    color: var(--primary);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    margin: 30px 0 15px;
+}
+
+.about-content ul {
+    padding-right: 24px;
+}
+
+.about-content li {
+    color: var(--text-secondary);
+
+    line-height: 2;
+    margin-bottom: 7px;
+}
+
+
+/* ========================================
+   8. Skills Section
+======================================== */
+
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    padding: 28px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+    border-color: #c9e3f7;
+}
+
+.skill-item h3 {
+    color: var(--primary);
+
+    font-size: 24px;
+    font-weight: 800;
+
+    margin-bottom: 13px;
+}
+
+.skill-item p {
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 2;
+
+    margin-bottom: 20px;
+}
+
+.skill-item span {
+    display: inline-block;
+
+    color: var(--primary);
+    background-color: var(--primary-light);
+
+    padding: 5px 13px;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-top: auto;
+}
+
+
+/* ========================================
+   9. Projects Section
+======================================== */
+
+.projects-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.project-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    padding: 28px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.project-item:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-md);
+    border-color: #c9e3f7;
+}
+
+/* Project Category */
+
+.project-category {
+    display: inline-block;
+
+    color: #536477;
+    background-color: #edf1f5;
+
+    padding: 5px 12px;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Project Title */
+
+.project-item h3 {
+    color: var(--text-main);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    line-height: 1.7;
+    margin: 16px 0 10px;
+}
+
+/* Project Description */
+
+.project-item p {
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 2;
+
+    margin-bottom: 22px;
+}
+
+/* Project Status */
+
+.project-status {
+    display: inline-block;
+
+    color: var(--primary);
+    background-color: var(--primary-light);
+
+    padding: 5px 12px;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-top: auto;
+}
+
+
+/* ========================================
+   10. Contact Section
+======================================== */
+
+#contact {
+    padding: 90px 8%;
+
+    background-color: #edf5fc;
+    text-align: center;
+}
+
+.contact-content {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Contact Label */
+
+.contact-label {
+    display: inline-block;
+
+    color: var(--primary);
+    background-color: #ffffff;
+
+    padding: 5px 17px;
+    margin-bottom: 15px;
+
+    border: 1px solid #dcebf8;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Contact Heading */
+
+.contact-content h2 {
+    margin-bottom: 20px;
+}
+
+/* Contact Description */
+
+.contact-content>p {
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 2.1;
+
+    margin-bottom: 28px;
+}
+
+/* Contact Note */
+
+.contact-note {
+    padding: 21px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.contact-note p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* ========================================
+   11. Footer
+======================================== */
+
+footer {
+    padding: 28px 15px;
+
+    background-color: var(--footer-bg);
+    color: #ffffff;
+
+    text-align: center;
+}
+
+footer p {
+    color: #d5dee8;
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin: 4px 0;
+}
+
+
+/* ========================================
+   12. Responsive Design - Tablet
+======================================== */
+
+@media (max-width: 1000px) {
+
+    header {
+        padding: 18px 5%;
+        gap: 16px;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
+
+    .logo a {
+        font-size: 20px;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    .language {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   13. Responsive Design - Mobile
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Header */
+
+    header {
+        flex-direction: column;
+        justify-content: center;
+
+        gap: 13px;
+        padding: 16px 5%;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 9px 17px;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    .language {
+        margin-top: 0;
+    }
+
+    /* Home */
+
+    #home {
+        min-height: 70vh;
+        padding: 70px 6%;
+    }
+
+    .intro h1 {
+        font-size: 30px;
+    }
+
+    .intro h2 {
+        font-size: 20px;
+    }
+
+    .intro>p:not(.intro-label) {
+        font-size: 15px;
+    }
+
+    /* Sections */
+
+    #about,
+    #skills,
+    #projects {
+        padding: 65px 6%;
+    }
+
+    /* Contact */
+
+    #contact {
+        padding: 70px 6%;
+    }
+
+}
+
+
+/* ========================================
+   14. Responsive Design - Small Mobile
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Section Headings */
+
+    .about-content h2,
+    .skills-content h2,
+    .projects-content h2,
+    .contact-content h2 {
+        font-size: 25px;
+    }
+
+    .about-content>p,
+    .skills-content>p,
+    .projects-content>p {
+        font-size: 14px;
+    }
+
+    /* Cards */
+
+    .skills-list,
+    .projects-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .skill-item,
+    .project-item {
+        padding: 23px;
+    }
+
+    /* Home */
+
+    .intro h1 {
+        font-size: 27px;
+    }
+
+    .intro h2 {
+        font-size: 18px;
+    }
+
+    .intro>p:not(.intro-label) {
+        font-size: 14px;
+    }
+
+    /* Buttons */
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 12px;
+    }
+
+    .buttons a {
+        width: 100%;
+        max-width: 270px;
+
+        text-align: center;
+    }
+
+    /* About */
+
+    .about-content>p {
+        text-align: right;
+    }
+
+    /* Contact */
+
+    .contact-content>p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ========================================
+   15. Accessibility and Motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
+
+
+/* Mobile Menu Button */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    background: var(--text-main);
+    border-radius: 2px;
+    transition: 0.25s ease;
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        position: sticky;
+        top: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .site-header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px 20px;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .site-header nav.active {
+        display: block;
+    }
+
+    .site-header nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .site-header nav a {
+        display: block;
+        padding: 12px;
+    }
+
+    .language {
+        display: none;
+    }
+}
+
+
+/* Active Navigation Link */
+
+.site-header nav a.active-link {
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.site-header nav a {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+
+/* Keyboard Accessibility */
+
+:where(a, button, input, textarea, select):focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Improve language text contrast */
+
+.language span[lang="en"] {
+    color: #46515e;
+}
