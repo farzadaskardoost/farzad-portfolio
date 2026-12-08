@@ -144,6 +144,7 @@ if (certificateImages.length > 0) {
 
     const modalImage = imageModal.querySelector("img");
     const closeButton = imageModal.querySelector(".image-modal-close");
+    let previouslyFocusedImage = null;
 
     // باز کردن تصویر
     certificateImages.forEach(function (image) {
@@ -154,6 +155,7 @@ if (certificateImages.length > 0) {
         image.setAttribute("aria-label", "نمایش بزرگ تصویر گواهینامه");
 
         function openImage() {
+            previouslyFocusedImage = image;
             modalImage.src = image.src;
             modalImage.alt = image.alt;
 
@@ -176,6 +178,10 @@ if (certificateImages.length > 0) {
     function closeImage() {
         imageModal.classList.remove("active");
         modalImage.src = "";
+
+        if (previouslyFocusedImage) {
+            previouslyFocusedImage.focus();
+        }
     }
 
     closeButton.addEventListener("click", closeImage);
