@@ -23,11 +23,13 @@ if (menuToggle && navigation) {
         menuToggle.setAttribute("aria-label", "بستن منو");
     }
 
+    // هماهنگ‌سازی وضعیت اولیه منو
+    closeMenu();
+
     // باز و بسته کردن منو
     menuToggle.addEventListener("click", function () {
 
-        const isOpen =
-            navigation.classList.contains("active");
+        const isOpen = navigation.classList.contains("active");
 
         if (isOpen) {
             closeMenu();
@@ -47,8 +49,7 @@ if (menuToggle && navigation) {
     // بستن منو با کلید Escape
     document.addEventListener("keydown", function (event) {
 
-        const isOpen =
-            navigation.classList.contains("active");
+        const isOpen = navigation.classList.contains("active");
 
         if (event.key === "Escape" && isOpen) {
             closeMenu();
@@ -58,17 +59,22 @@ if (menuToggle && navigation) {
     });
 
     // مدیریت تغییر اندازه صفحه
+    let previousWidth = window.innerWidth;
+
     window.addEventListener("resize", function () {
 
-        if (window.innerWidth > 768) {
+        const currentWidth = window.innerWidth;
+
+        if (previousWidth <= 768 && currentWidth > 768) {
             closeMenu();
         }
+
+        previousWidth = currentWidth;
 
     });
 
     // تشخیص بخش فعال صفحه
-    const pageSections =
-        document.querySelectorAll("main section[id]");
+    const pageSections = document.querySelectorAll("main section[id]");
 
     function setActiveLink(sectionId) {
 
@@ -108,5 +114,87 @@ if (menuToggle && navigation) {
         });
 
     }
+
+}
+
+
+// بزرگ‌نمایی تصاویر گواهینامه‌ها
+const certificateImages = document.querySelectorAll(
+    ".certificate-images img"
+);
+
+if (certificateImages.length > 0) {
+
+    // ساخت پنجره نمایش تصویر
+    const imageModal = document.createElement("div");
+
+    imageModal.className = "image-modal";
+    imageModal.setAttribute("role", "dialog");
+    imageModal.setAttribute("aria-modal", "true");
+    imageModal.setAttribute("aria-label", "نمایش تصویر گواهینامه");
+
+    imageModal.innerHTML = `
+        <button class="image-modal-close" aria-label="بستن تصویر">
+            &times;
+        </button>
+        <img src="" alt="">
+    `;
+
+    document.body.appendChild(imageModal);
+
+    const modalImage = imageModal.querySelector("img");
+    const closeButton = imageModal.querySelector(".image-modal-close");
+
+    // باز کردن تصویر
+    certificateImages.forEach(function (image) {
+
+        image.style.cursor = "zoom-in";
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", "نمایش بزرگ تصویر گواهینامه");
+
+        function openImage() {
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+
+            imageModal.classList.add("active");
+            closeButton.focus();
+        }
+
+        image.addEventListener("click", openImage);
+
+        image.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openImage();
+            }
+        });
+
+    });
+
+    // بستن پنجره
+    function closeImage() {
+        imageModal.classList.remove("active");
+        modalImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeImage);
+
+    // بستن با کلیک روی پس‌زمینه
+    imageModal.addEventListener("click", function (event) {
+        if (event.target === imageModal) {
+            closeImage();
+        }
+    });
+
+    // بستن با Escape
+    document.addEventListener("keydown", function (event) {
+        if (
+            event.key === "Escape" &&
+            imageModal.classList.contains("active")
+        ) {
+            closeImage();
+        }
+    });
 
 }
