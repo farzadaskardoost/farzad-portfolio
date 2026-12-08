@@ -1,11 +1,4 @@
 /* ========================================
-   1. Google Font
-======================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
-
-
-/* ========================================
    2. Global Settings
 ======================================== */
 
@@ -155,7 +148,7 @@ nav ul li a:hover {
 }
 
 .language span[lang="en"] {
-    color: #8993a0;
+    color: #46515e;
 }
 
 
@@ -402,23 +395,25 @@ nav a:focus-visible,
     box-shadow: var(--shadow-sm);
 
     transition:
-        transform var(--transition),
-        box-shadow var(--transition),
-        border-color var(--transition);
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .skill-item:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
 
-    box-shadow: var(--shadow-md);
-    border-color: #c9e3f7;
+    box-shadow: 0 14px 32px rgba(20, 45, 70, 0.12);
+    border-color: var(--primary);
 }
+
 
 .skill-item h3 {
     color: var(--primary);
 
     font-size: 24px;
     font-weight: 800;
+    letter-spacing: 0.2px;
 
     margin-bottom: 13px;
 }
@@ -427,7 +422,7 @@ nav a:focus-visible,
     color: var(--text-secondary);
 
     font-size: 15px;
-    line-height: 2;
+    line-height: 2.1;
 
     margin-bottom: 20px;
 }
@@ -475,17 +470,18 @@ nav a:focus-visible,
     box-shadow: var(--shadow-sm);
 
     transition:
-        transform var(--transition),
-        box-shadow var(--transition),
-        border-color var(--transition);
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
+
 
 .project-item:hover {
-    transform: translateY(-5px);
-
-    box-shadow: var(--shadow-md);
-    border-color: #c9e3f7;
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(20, 45, 70, 0.12);
+    border-color: var(--primary);
 }
+
 
 /* Project Category */
 
@@ -510,7 +506,7 @@ nav a:focus-visible,
     font-size: 21px;
     font-weight: 700;
 
-    line-height: 1.7;
+    line-height: 1.8;
     margin: 16px 0 10px;
 }
 
@@ -520,7 +516,7 @@ nav a:focus-visible,
     color: var(--text-secondary);
 
     font-size: 15px;
-    line-height: 2;
+    line-height: 2.1;
 
     margin-bottom: 22px;
 }
@@ -542,14 +538,12 @@ nav a:focus-visible,
     margin-top: auto;
 }
 
-
 /* ========================================
    10. Contact Section
 ======================================== */
 
 #contact {
     padding: 90px 8%;
-
     background-color: #edf5fc;
     text-align: center;
 }
@@ -558,6 +552,7 @@ nav a:focus-visible,
     width: 100%;
     max-width: 750px;
     margin: 0 auto;
+    line-height: 2;
 }
 
 /* Contact Label */
@@ -581,63 +576,44 @@ nav a:focus-visible,
 /* Contact Heading */
 
 .contact-content h2 {
+    color: var(--text-main);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.7;
     margin-bottom: 20px;
 }
 
 /* Contact Description */
 
 .contact-content>p {
-    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 28px;
 
+    color: var(--text-secondary);
     font-size: 15px;
     line-height: 2.1;
-
-    margin-bottom: 28px;
 }
 
 /* Contact Note */
 
 .contact-note {
+    margin-top: 28px;
     padding: 21px;
 
-    background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
+
+    background-color: var(--surface);
 }
 
 .contact-note p {
     color: var(--text-secondary);
-
     font-size: 14px;
     line-height: 2;
 }
 
-
 /* ========================================
-   11. Footer
-======================================== */
-
-footer {
-    padding: 28px 15px;
-
-    background-color: var(--footer-bg);
-    color: #ffffff;
-
-    text-align: center;
-}
-
-footer p {
-    color: #d5dee8;
-
-    font-size: 13px;
-    line-height: 2;
-
-    margin: 4px 0;
-}
-
-
-/* ========================================
-   12. Responsive Design - Tablet
+   11. Responsive Design - Tablet
 ======================================== */
 
 @media (max-width: 1000px) {
@@ -667,7 +643,7 @@ footer p {
 
 
 /* ========================================
-   13. Responsive Design - Mobile
+   12. Responsive Design - Mobile
 ======================================== */
 
 @media (max-width: 768px) {
@@ -675,30 +651,12 @@ footer p {
     /* Header */
 
     header {
-        flex-direction: column;
-        justify-content: center;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
 
-        gap: 13px;
-        padding: 16px 5%;
-    }
-
-    nav {
-        width: 100%;
-    }
-
-    nav ul {
-        justify-content: center;
-        flex-wrap: wrap;
-
-        gap: 9px 17px;
-    }
-
-    nav ul li a {
-        font-size: 13px;
-    }
-
-    .language {
-        margin-top: 0;
+        gap: 12px;
+        padding: 14px 5%;
     }
 
     /* Home */
@@ -738,7 +696,7 @@ footer p {
 
 
 /* ========================================
-   14. Responsive Design - Small Mobile
+   13. Responsive Design - Small Mobile
 ======================================== */
 
 @media (max-width: 600px) {
@@ -817,7 +775,7 @@ footer p {
 
 
 /* ========================================
-   15. Accessibility and Motion
+   14. Accessibility and Motion
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -841,6 +799,7 @@ footer p {
 
 .menu-toggle {
     display: none;
+    flex-shrink: 0;
     width: 42px;
     height: 42px;
     padding: 9px;
@@ -883,7 +842,7 @@ footer p {
         padding: 15px 20px;
         background: var(--surface);
         border-top: 1px solid var(--border);
-        box-shadow: var(--shadow);
+        box-shadow: var(--shadow-md);
     }
 
     .site-header nav.active {
@@ -891,8 +850,11 @@ footer p {
     }
 
     .site-header nav ul {
+        display: flex;
         flex-direction: column;
         align-items: stretch;
+        flex-wrap: nowrap;
+
         gap: 5px;
     }
 
@@ -929,25 +891,288 @@ footer p {
     border-radius: 6px;
 }
 
-/* Respect reduced motion preferences */
+/* ========================================
+   15. Footer
+======================================== */
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
+    padding: 28px 20px;
+
+    background-color: var(--footer-bg);
+    color: #ffffff;
+    text-align: center;
+}
+
+footer p {
+    color: #d5dee8;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    margin: 4px 0;
+}
+
+footer p:first-child {
+    font-weight: 600;
+}
+
+footer p:last-child {
+    font-size: 0.9rem;
+    opacity: 0.85;
 }
 
 
-/* Improve language text contrast */
+/* ========================================
+   16. Certificates Section
+======================================== */
 
-.language span[lang="en"] {
-    color: #46515e;
+/* Main Section */
+
+#certificates {
+    padding: 85px 8%;
+    background-color: var(--background);
+}
+
+/* Section Container */
+
+.certificates-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Section Heading */
+
+.certificates-content h2 {
+    color: var(--text-main);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Section Description */
+
+.certificates-content>p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 2.1;
+    margin-bottom: 30px;
+}
+
+/* Certificates Grid */
+
+.certificates-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Certificate Card */
+
+.certificate-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    padding: 25px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Card Hover */
+
+.certificate-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+
+/* Certificate Category */
+
+.certificate-category {
+    display: inline-block;
+
+    color: var(--primary);
+    background-color: var(--primary-light);
+
+    padding: 5px 12px;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Certificate Title */
+
+.certificate-item h3 {
+    color: var(--text-main);
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.8;
+
+    margin: 15px 0 10px;
+}
+
+/* Certificate Description */
+
+.certificate-item>p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 2;
+
+    margin-bottom: 15px;
+}
+
+/* Certificate Information */
+
+.certificate-item ul {
+    padding-right: 20px;
+    margin-bottom: 20px;
+}
+
+.certificate-item li {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin-bottom: 5px;
+}
+
+/* Certificate Images */
+
+.certificate-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Certificate Image */
+
+.certificate-images img {
+    display: block;
+
+    width: 100%;
+    height: 125px;
+
+    object-fit: contain;
+
+    padding: 5px;
+
+    background-color: #f5f8fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Certificate Links */
+
+.certificate-links {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.certificate-links a {
+    display: block;
+
+    width: 100%;
+    padding: 10px 14px;
+
+    color: #ffffff;
+    background-color: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+.certificate-links a:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   Certificates Responsive Design
+======================================== */
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .certificates-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    #certificates {
+        padding: 65px 6%;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 600px) {
+
+    .certificates-content h2 {
+        font-size: 25px;
+    }
+
+    .certificates-content>p {
+        font-size: 14px;
+    }
+
+    .certificates-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .certificate-item {
+        padding: 23px;
+    }
+
+    .certificate-item h3 {
+        font-size: 18px;
+    }
+
+    .certificate-images img {
+        height: 150px;
+    }
+
 }
