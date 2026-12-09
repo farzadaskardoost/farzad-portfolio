@@ -4,105 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
 
-    <meta name="theme-color" content="#ffffff">
-
-
-    <title>فرزاد عسکردوست | توسعه‌دهنده وب در مسیر یادگیری</title>
-
-    <meta name="description"
-        content="وب‌سایت شخصی فرزاد عسکردوست؛ آشنایی با مهارت‌ها، مسیر یادگیری برنامه‌نویسی و پروژه‌های آموزشی در حوزه طراحی وب.">
-
+    <meta name="theme-color" content="#101c30">
     <meta name="author" content="Farzad Askardoost">
-
-    <meta name="robots" content="index, follow">
+    <meta name="description"
+        content="وب‌سایت شخصی فرزاد عسکردوست؛ دانش‌آموز رشته شبکه و نرم‌افزار رایانه، علاقه‌مند به برنامه‌نویسی و توسعه وب. آشنایی با مهارت‌ها، پروژه‌ها، گواهینامه‌ها و مسیر یادگیری.">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="فرزاد عسکردوست | وب‌سایت شخصی">
+    <meta property="og:title" content="فرزاد عسکردوست | توسعه‌دهنده وب در مسیر یادگیری">
     <meta property="og:description"
-        content="معرفی مهارت‌ها، مسیر یادگیری برنامه‌نویسی و پروژه‌های آموزشی فرزاد عسکردوست.">
+        content="آشنایی با مسیر یادگیری، مهارت‌ها، پروژه‌ها و دستاوردهای فرزاد عسکردوست در دنیای برنامه‌نویسی و توسعه وب.">
     <meta property="og:locale" content="fa_IR">
-
     <meta property="og:url" content="https://farzadaskardoost.github.io/farzad-portfolio/">
 
     <link rel="canonical" href="https://farzadaskardoost.github.io/farzad-portfolio/">
 
+    <link rel="alternate" hreflang="fa" href="https://farzadaskardoost.github.io/farzad-portfolio/">
+    <link rel="alternate" hreflang="en" href="https://farzadaskardoost.github.io/farzad-portfolio/en/">
+    <link rel="alternate" hreflang="x-default" href="https://farzadaskardoost.github.io/farzad-portfolio/">
 
+    <link rel="preload" href="Vazirmatn[wght].woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+
+    <title>فرزاد عسکردوست | توسعه‌دهنده وب در مسیر یادگیری</title>
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- Skip Link -->
+    <a class="skip-link" href="#main-content">
+        رفتن به محتوای اصلی
+    </a>
 
+
+    <!-- Header -->
     <header class="site-header">
 
         <div class="logo">
-            <a href="#home" lang="en">Farzad Askardoost</a>
+            <a href="#home" aria-label="فرزاد عسکردوست - صفحه اصلی">
+                فرزاد عسکردوست
+            </a>
         </div>
 
         <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false"
             aria-controls="main-navigation">
-            <span></span>
-            <span></span>
-            <span></span>
+
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+
         </button>
 
+        <nav id="main-navigation" aria-label="ناوبری اصلی">
 
-        <nav id="main-navigation" aria-label="منوی اصلی">
             <ul>
-                <li><a href="#home">صفحه اصلی</a></li>
+                <li><a href="#home">خانه</a></li>
                 <li><a href="#about">درباره من</a></li>
                 <li><a href="#skills">مهارت‌ها</a></li>
                 <li><a href="#projects">پروژه‌ها</a></li>
                 <li><a href="#certificates">گواهینامه‌ها</a></li>
                 <li><a href="#contact">ارتباط با من</a></li>
             </ul>
+
         </nav>
 
-
-        <div class="language">
+        <div class="language" role="group" aria-label="انتخاب زبان">
             <span aria-current="page">فارسی</span>
             <span aria-hidden="true">|</span>
-            <a href="en/index.html" lang="en">English</a>
+            <a href="en/index.html" lang="en" hreflang="en">English</a>
         </div>
 
     </header>
 
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content" tabindex="-1">
 
 
-        <!-- Home Section -->
-        <section id="home" aria-labelledby="home-title">
+        <!-- Hero Section -->
+        <section id="home" aria-labelledby="hero-title">
 
             <div class="intro">
 
                 <p class="intro-label">
-                    به وب‌سایت شخصی من خوش آمدید
+                    دانش‌آموز شبکه و نرم‌افزار رایانه
                 </p>
 
-                <h1 id="home-title">
+                <h1 id="hero-title">
                     سلام، من فرزاد عسکردوست هستم
                 </h1>
 
                 <h2>
-                    دانش‌آموز شبکه و نرم‌افزار | علاقه‌مند به برنامه‌نویسی و توسعه وب
+                    علاقه‌مند به برنامه‌نویسی و توسعه وب
                 </h2>
 
                 <p>
-                    به دنیای فناوری و ساخت راهکارهای دیجیتال علاقه‌مندم.
-                    در حال یادگیری برنامه‌نویسی و طراحی وب هستم و تلاش می‌کنم
-                    با تمرین و اجرای پروژه‌های عملی، مهارت‌های خود را توسعه دهم.
+                    در مسیر یادگیری و ساخت پروژه‌های واقعی در دنیای فناوری هستم.
+                    به برنامه‌نویسی، طراحی وب و یادگیری فناوری‌های جدید علاقه دارم
+                    و تلاش می‌کنم با تمرین مستمر، مهارت‌هایم را توسعه دهم.
                 </p>
 
                 <div class="buttons">
-                    <a href="#projects">مشاهده پروژه‌ها</a>
-                    <a href="#about">بیشتر درباره من</a>
+
+                    <a href="#projects">
+                        مشاهده پروژه‌ها
+                    </a>
+
+                    <a href="#contact">
+                        ارتباط با من
+                    </a>
+
                 </div>
 
             </div>
@@ -110,40 +121,42 @@
         </section>
 
 
-
         <!-- About Section -->
         <section id="about" aria-labelledby="about-title">
 
             <div class="about-content">
 
-                <h2 id="about-title">درباره من</h2>
+                <h2 id="about-title">
+                    درباره من
+                </h2>
 
                 <p>
-                    من دانش‌آموز رشته شبکه و نرم‌افزار رایانه هستم
-                    و به دنیای برنامه‌نویسی، طراحی وب و فناوری اطلاعات
-                    علاقه دارم.
+                    من فرزاد عسکردوست، دانش‌آموز رشته شبکه و نرم‌افزار رایانه
+                    هستم و به حوزه برنامه‌نویسی و توسعه وب علاقه دارم.
                 </p>
 
                 <p>
-                    در مسیر یادگیری برنامه‌نویسی و توسعه وب، تلاش می‌کنم
-                    دانش خود را به‌صورت اصولی گسترش دهم و آموخته‌هایم را
-                    از طریق تمرین‌های عملی و ساخت پروژه‌های واقعی به کار بگیرم.
+                    یادگیری مبانی برنامه‌نویسی را با Python آغاز کردم و اکنون
+                    در حال توسعه مهارت‌هایم در زمینه طراحی و توسعه وب هستم.
+                    تمرکز من بر یادگیری اصولی، تمرین عملی و تبدیل آموخته‌ها
+                    به پروژه‌های کاربردی است.
                 </p>
 
                 <p>
-                    باور دارم یادگیری مستمر و تجربه عملی، نقش مهمی در
-                    پیشرفت فنی و حرفه‌ای دارند. به همین دلیل، این وب‌سایت
-                    را برای معرفی مسیر یادگیری، نمایش توانایی‌ها و ثبت
-                    پیشرفت پروژه‌هایم ایجاد کرده‌ام.
+                    باور دارم پیشرفت در برنامه‌نویسی به تمرین، استمرار،
+                    حل مسئله و یادگیری مداوم وابسته است؛ به همین دلیل
+                    تلاش می‌کنم در کنار آموزش، تجربه عملی خودم را نیز افزایش دهم.
                 </p>
 
-                <h3>حوزه‌های مورد علاقه من</h3>
+                <h3>
+                    حوزه‌های مورد علاقه
+                </h3>
 
                 <ul>
-                    <li>برنامه‌نویسی و توسعه نرم‌افزار</li>
+                    <li>برنامه‌نویسی و حل مسئله</li>
                     <li>طراحی و توسعه وب</li>
-                    <li>شبکه‌های کامپیوتری و فناوری اطلاعات</li>
-                    <li>یادگیری و تجربه فناوری‌های جدید</li>
+                    <li>فناوری اطلاعات و شبکه‌های رایانه‌ای</li>
+                    <li>یادگیری فناوری‌ها و ابزارهای جدید</li>
                 </ul>
 
             </div>
@@ -156,42 +169,41 @@
 
             <div class="skills-content">
 
-                <h2 id="skills-title">مهارت‌ها و توانایی‌ها</h2>
+                <h2 id="skills-title">
+                    مهارت‌ها و توانایی‌ها
+                </h2>
 
                 <p>
-                    در حال توسعه مهارت‌های خود در زمینه برنامه‌نویسی
-                    و فناوری اطلاعات هستم. در این بخش، فناوری‌هایی
-                    که با آن‌ها آشنایی دارم یا در حال یادگیری آن‌ها
-                    هستم معرفی شده‌اند.
+                    مهارت‌های زیر بخشی از مسیر یادگیری و تمرین عملی من هستند.
+                    وضعیت هر مهارت را تا حد امکان شفاف مشخص کرده‌ام.
                 </p>
 
                 <div class="skills-list">
 
                     <article class="skill-item">
 
-                        <h3 lang="en">HTML</h3>
+                        <h3>Python</h3>
 
                         <p>
-                            آشنایی با ساختار صفحات وب، عناصر معنایی،
-                            لینک‌ها، تصاویر، فهرست‌ها، جدول‌ها و فرم‌ها.
-                            در حال تمرین و توسعه مهارت در ساخت صفحات وب هستم.
+                            آشنایی با مبانی برنامه‌نویسی Python شامل متغیرها،
+                            انواع داده، شرط‌ها، حلقه‌ها و توابع.
                         </p>
 
-                        <span>در حال یادگیری</span>
+                        <span>مبانی تکمیل شده</span>
 
                     </article>
 
+
                     <article class="skill-item">
 
-                        <h3 lang="en">Python</h3>
+                        <h3>HTML</h3>
 
                         <p>
-                            آشنایی با مبانی برنامه‌نویسی با Python،
-                            شامل متغیرها، انواع داده، دستورات شرطی،
-                            حلقه‌ها و توابع.
+                            یادگیری ساختار صفحات وب، تگ‌های معنایی،
+                            لینک‌ها، تصاویر، فهرست‌ها، جدول‌ها و فرم‌ها.
                         </p>
 
-                        <span>مبانی آموخته‌شده</span>
+                        <span>در حال یادگیری و تمرین</span>
 
                     </article>
 
@@ -200,7 +212,6 @@
             </div>
 
         </section>
-
 
 
         <!-- Projects Section -->
@@ -208,12 +219,14 @@
 
             <div class="projects-content">
 
-                <h2 id="projects-title">پروژه‌ها و نمونه‌کارها</h2>
+                <h2 id="projects-title">
+                    پروژه‌ها و تمرین‌ها
+                </h2>
 
                 <p>
-                    در این بخش، بخشی از فعالیت‌ها، تمرین‌های آموزشی
-                    و پروژه‌های شخصی من در مسیر یادگیری برنامه‌نویسی
-                    و توسعه وب قرار می‌گیرند.
+                    در این بخش نمونه‌هایی از تمرین‌ها و پروژه‌هایی را معرفی
+                    می‌کنم که در مسیر یادگیری و تقویت مهارت‌های برنامه‌نویسی
+                    و توسعه وب انجام داده‌ام.
                 </p>
 
                 <div class="projects-list">
@@ -221,39 +234,78 @@
                     <article class="project-item">
 
                         <span class="project-category">
-                            تمرین آموزشی
+                            HTML
                         </span>
 
-                        <h3>تمرین‌های HTML</h3>
+                        <h3>
+                            تمرین‌های HTML
+                        </h3>
 
                         <p>
-                            مجموعه‌ای از تمرین‌های عملی با هدف یادگیری
-                            ساختار صفحات وب، عناصر معنایی HTML،
-                            فرم‌ها، جدول‌ها و سازمان‌دهی محتوای وب.
+                            مجموعه‌ای از تمرین‌های عملی برای یادگیری ساختار
+                            صفحات وب، عناصر معنایی، لینک‌ها، تصاویر،
+                            جدول‌ها و فرم‌ها.
                         </p>
 
                         <span class="project-status">
-                            در حال تکمیل
+                            در حال انجام
                         </span>
 
                     </article>
 
+
                     <article class="project-item">
 
                         <span class="project-category">
-                            پروژه شخصی
+                            HTML · CSS · JavaScript
                         </span>
 
-                        <h3>وب‌سایت شخصی من</h3>
+                        <h3>
+                            وب‌سایت شخصی
+                        </h3>
 
                         <p>
-                            وب‌سایتی برای معرفی شخصی، نمایش مهارت‌ها
-                            و ثبت پیشرفت پروژه‌ها که با استفاده از
-                            HTML، CSS و JavaScript ساخته شده است.
+                            طراحی و پیاده‌سازی وب‌سایت شخصی برای معرفی
+                            مهارت‌ها، پروژه‌ها، گواهینامه‌ها و مسیر یادگیری
+                            در حوزه برنامه‌نویسی و توسعه وب.
+                        </p>
+
+                        <div class="project-links">
+                            <a href="https://farzadaskardoost.github.io/farzad-portfolio/" target="_blank"
+                                rel="noopener noreferrer">
+                                مشاهده وب‌سایت
+                            </a>
+
+                            <a href="https://github.com/farzadaskardoost/farzad-portfolio" target="_blank"
+                                rel="noopener noreferrer">
+                                مشاهده کد در GitHub
+                            </a>
+                        </div>
+
+                        <span class="project-status">
+                            منتشر شده
+                        </span>
+
+                    </article>
+
+
+                    <article class="project-item">
+
+                        <span class="project-category">
+                            HTML · CSS · JavaScript
+                        </span>
+
+                        <h3>
+                            پروژه مدیریت وظایف
+                        </h3>
+
+                        <p>
+                            یک پروژه آموزشی و کاربردی با هدف تمرین مهارت‌های
+                            توسعه وب و پیاده‌سازی قابلیت‌های مدیریت وظایف.
                         </p>
 
                         <span class="project-status">
-                            نسخه اولیه منتشر شده
+                            در حال توسعه
                         </span>
 
                     </article>
@@ -263,8 +315,6 @@
             </div>
 
         </section>
-
-
 
 
         <!-- Certificates Section -->
@@ -273,16 +323,16 @@
             <div class="certificates-content">
 
                 <h2 id="certificates-title">
-                    گواهینامه‌ها و دستاوردها
+                    گواهینامه‌ها و دوره‌های آموزشی
                 </h2>
 
                 <p>
-                    در این بخش، برخی از دوره‌های آموزشی که با موفقیت
-                    گذرانده‌ام و گواهینامه‌های دریافت‌شده از آن‌ها
-                    معرفی شده‌اند.
+                    بخشی از دوره‌ها و گواهینامه‌هایی که در مسیر یادگیری
+                    برنامه‌نویسی و فناوری دریافت کرده‌ام.
                 </p>
 
                 <div class="certificates-list">
+
 
                     <!-- Python Certificate -->
                     <article class="certificate-item">
@@ -291,26 +341,40 @@
                             برنامه‌نویسی
                         </span>
 
-                        <h3 lang="en">
-                            Introduction to Python
+                        <h3>
+                            دوره مقدماتی Python
                         </h3>
 
                         <p>
-                            دوره مقدماتی برنامه‌نویسی پایتون
-                            از طریق پلتفرم ایران دیجیتال.
+                            صادرکننده:
+                            <strong>ایران دیجیتال</strong>
                         </p>
 
                         <ul>
-                            <li>برگزارکننده: ایران دیجیتال</li>
-                            <li>نمره: ۱۰۰ از ۱۰۰</li>
-                            <li>تاریخ دریافت: ۶ نوامبر ۲۰۲۶</li>
+                            <li>امتیاز: ۱۰۰ از ۱۰۰</li>
+                            <li>
+                                تاریخ دریافت:
+                                <time datetime="2026-11-06">۱۵ آبان ۱۴۰۵</time>
+                            </li>
                         </ul>
 
                         <div class="certificate-images">
 
-                            <img src="python-fa.jpg" alt="گواهینامه فارسی دوره مقدماتی پایتون" loading="lazy">
+                            <button class="certificate-image-button" type="button"
+                                aria-label="نمایش تصویر فارسی گواهینامه Python">
 
-                            <img src="python-en.jpg" alt="گواهینامه انگلیسی دوره مقدماتی پایتون" loading="lazy">
+                                <img src="python-fa.jpg" alt="گواهینامه فارسی دوره مقدماتی Python از ایران دیجیتال"
+                                    width="600" height="420" loading="lazy" decoding="async">
+
+                            </button>
+
+                            <button class="certificate-image-button" type="button"
+                                aria-label="نمایش تصویر انگلیسی گواهینامه Python">
+
+                                <img src="python-en.jpg" alt="گواهینامه انگلیسی دوره مقدماتی Python از ایران دیجیتال"
+                                    width="600" height="420" loading="lazy" decoding="async">
+
+                            </button>
 
                         </div>
 
@@ -318,7 +382,7 @@
 
                             <a href="https://irandigitalict.ir/verify/en/vmmz7n" target="_blank"
                                 rel="noopener noreferrer">
-                                اعتبارسنجی گواهینامه
+                                بررسی اعتبار گواهینامه
                             </a>
 
                         </div>
@@ -326,7 +390,7 @@
                     </article>
 
 
-                    <!-- Algorithm Certificate -->
+                    <!-- Algorithms Certificate -->
                     <article class="certificate-item">
 
                         <span class="certificate-category">
@@ -334,32 +398,46 @@
                         </span>
 
                         <h3>
-                            الگوریتم و فلوچارت به زبان ساده
+                            الگوریتم و فلوچارت
                         </h3>
 
                         <p>
-                            دوره آموزشی الگوریتم و فلوچارت
-                            برای آشنایی با مبانی حل مسئله و تفکر الگوریتمی.
+                            صادرکننده:
+                            <strong>دانشجویار</strong>
                         </p>
 
                         <ul>
-                            <li>برگزارکننده: دانشجویار</li>
                             <li>مدت دوره: ۴ ساعت</li>
-                            <li>تاریخ دریافت: ۱۰ فوریه ۲۰۲۶</li>
+                            <li>
+                                تاریخ دریافت:
+                                <time datetime="2026-02-10">۲۱ بهمن ۱۴۰۴</time>
+                            </li>
                         </ul>
 
                         <div class="certificate-images">
 
-                            <img src="algorithm-fa.jpg" alt="گواهینامه فارسی دوره الگوریتم و فلوچارت" loading="lazy">
+                            <button class="certificate-image-button" type="button"
+                                aria-label="نمایش تصویر فارسی گواهینامه الگوریتم و فلوچارت">
 
-                            <img src="algorithm-en.jpg" alt="گواهینامه انگلیسی دوره الگوریتم و فلوچارت" loading="lazy">
+                                <img src="algorithm-fa.jpg" alt="گواهینامه فارسی دوره الگوریتم و فلوچارت از دانشجویار"
+                                    width="600" height="420" loading="lazy" decoding="async">
+
+                            </button>
+
+                            <button class="certificate-image-button" type="button"
+                                aria-label="نمایش تصویر انگلیسی گواهینامه الگوریتم و فلوچارت">
+
+                                <img src="algorithm-en.jpg" alt="گواهینامه انگلیسی دوره الگوریتم و فلوچارت از دانشجویار"
+                                    width="600" height="420" loading="lazy" decoding="async">
+
+                            </button>
 
                         </div>
 
                     </article>
 
 
-                    <!-- Artificial Intelligence Certificate -->
+                    <!-- AI Certificate -->
                     <article class="certificate-item">
 
                         <span class="certificate-category">
@@ -367,22 +445,28 @@
                         </span>
 
                         <h3>
-                            هوش مصنوعی - کدبات استارتر
+                            AI Codebot Starter
                         </h3>
 
                         <p>
-                            دوره آموزشی هوش مصنوعی از مجموعه جونیورا
-                            با هدف آشنایی با این حوزه.
+                            صادرکننده:
+                            <strong>جونیورا (Juniora)</strong>
                         </p>
 
                         <ul>
-                            <li>برگزارکننده: جونیورا</li>
-                            <li>تاریخ دریافت: بهار ۱۴۰۵</li>
+                            <li>دوره آموزشی مقدماتی هوش مصنوعی</li>
+                            <li>زمان دریافت: بهار ۱۴۰۵</li>
                         </ul>
 
                         <div class="certificate-images">
 
-                            <img src="ai-juniora.jpg" alt="گواهینامه پایان دوره هوش مصنوعی جونیورا" loading="lazy">
+                            <button class="certificate-image-button" type="button"
+                                aria-label="نمایش تصویر گواهینامه AI Codebot Starter">
+
+                                <img src="ai-juniora.jpg" alt="گواهینامه دوره AI Codebot Starter از جونیورا" width="600"
+                                    height="420" loading="lazy" decoding="async">
+
+                            </button>
 
                         </div>
 
@@ -390,7 +474,7 @@
 
                             <a href="https://juniora.org/certificate/ndsvdfg3" target="_blank"
                                 rel="noopener noreferrer">
-                                اعتبارسنجی گواهینامه
+                                بررسی اعتبار گواهینامه
                             </a>
 
                         </div>
@@ -414,50 +498,58 @@
                 </span>
 
                 <h2 id="contact-title">
-                    با من در ارتباط باشید
+                    ارتباط با من
                 </h2>
 
                 <p>
-                    از آشنایی با علاقه‌مندان به برنامه‌نویسی،
-                    فناوری و توسعه وب استقبال می‌کنم.
-                    برای ارتباط حرفه‌ای می‌توانید از راه‌های زیر
-                    با من در تماس باشید.
+                    برای ارتباط، ارسال پیشنهاد یا آشنایی بیشتر با فعالیت‌هایم
+                    می‌توانید از راه‌های زیر با من در تماس باشید.
                 </p>
 
-                <div class="contact-note">
+                <div class="contact-links">
 
-                    <div class="contact-links">
+                    <div class="contact-item">
 
-                        <p>
-                            <strong>ایمیل:</strong>
-                            <a href="mailto:farzad.askardoost@gmail.com">
-                                farzad.askardoost@gmail.com
-                            </a>
-                        </p>
+                        <strong>ایمیل</strong>
 
-                        <p>
-                            <strong>LinkedIn:</strong>
-                            <a href="https://www.linkedin.com/in/farzad-askardoost-a89677445" target="_blank"
-                                rel="noopener noreferrer">
-                                مشاهده پروفایل LinkedIn
-                            </a>
-                        </p>
+                        <a href="mailto:farzad.askardoost@gmail.com">
+                            farzad.askardoost@gmail.com
+                        </a>
 
-                        <p>
-                            <strong>GitHub:</strong>
-                            <a href="https://github.com/farzadaskardoost" target="_blank" rel="noopener noreferrer">
-                                مشاهده پروفایل GitHub
-                            </a>
-                        </p>
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <strong>LinkedIn</strong>
+
+                        <a href="https://www.linkedin.com/in/farzad-askardoost-a89677445" target="_blank"
+                            rel="noopener noreferrer">
+                            مشاهده پروفایل لینکدین
+                        </a>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <strong>GitHub</strong>
+
+                        <a href="https://github.com/farzadaskardoost" target="_blank" rel="noopener noreferrer">
+                            مشاهده پروفایل گیت‌هاب
+                        </a>
 
                     </div>
 
                 </div>
 
+                <p class="contact-note">
+                    از آشنایی و ارتباط با شما خوشحال می‌شوم.
+                </p>
+
             </div>
 
         </section>
-
 
 
     </main>
@@ -467,17 +559,18 @@
     <footer>
 
         <p>
-            © 2026 Farzad Askardoost. تمام حقوق محفوظ است.
+            طراحی و توسعه با تلاش و علاقه توسط فرزاد عسکردوست
         </p>
 
         <p>
-            طراحی و توسعه‌یافته با علاقه به برنامه‌نویسی و فناوری
+            © ۲۰۲۶ — تمامی حقوق محفوظ است.
         </p>
 
     </footer>
 
 
-    <script src="js/script.js"></script>
+    <!-- JavaScript -->
+    <script src="js/script.js" defer></script>
 
 </body>
 
