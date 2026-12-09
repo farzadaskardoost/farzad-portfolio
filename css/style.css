@@ -47,6 +47,10 @@ body {
     min-width: 320px;
 }
 
+html[lang="en"] body {
+    font-family: "Inter", Arial, sans-serif;
+}
+
 a {
     color: inherit;
 }
