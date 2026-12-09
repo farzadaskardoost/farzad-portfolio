@@ -140,10 +140,13 @@ if (certificateImages.length > 0) {
     imageModal.className = "image-modal";
     imageModal.setAttribute("role", "dialog");
     imageModal.setAttribute("aria-modal", "true");
-    imageModal.setAttribute("aria-label", "نمایش تصویر گواهینامه");
+    imageModal.setAttribute(
+        "aria-label",
+        isEnglish ? "Certificate image preview" : "نمایش تصویر گواهینامه"
+    );
 
     imageModal.innerHTML = `
-        <button class="image-modal-close" aria-label="بستن تصویر">
+        <button class="image-modal-close" aria-label="${isEnglish ? "Close image" : "بستن تصویر"}">
             &times;
         </button>
         <img src="" alt="">
@@ -161,7 +164,10 @@ if (certificateImages.length > 0) {
         image.style.cursor = "zoom-in";
         image.setAttribute("tabindex", "0");
         image.setAttribute("role", "button");
-        image.setAttribute("aria-label", "نمایش بزرگ تصویر گواهینامه");
+        image.setAttribute(
+            "aria-label",
+            isEnglish ? "View certificate image" : "نمایش بزرگ تصویر گواهینامه"
+        );
 
         function openImage() {
             previouslyFocusedImage = image;
