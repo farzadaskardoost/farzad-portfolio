@@ -864,7 +864,7 @@ nav a:focus-visible,
     /* About */
 
     .about-content>p {
-        text-align: right;
+        text-align: start;
     }
 
     /* Contact */
