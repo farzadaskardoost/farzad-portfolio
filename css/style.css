@@ -142,13 +142,9 @@ nav ul li a:hover {
     color: var(--text-secondary);
 }
 
-.language span:first-child {
+.language [aria-current="page"] {
     color: var(--primary);
     font-weight: 700;
-}
-
-.language span[lang="en"] {
-    color: #46515e;
 }
 
 
