@@ -1,43 +1,59 @@
 
+"use strict";
+
+/* ========================================
+   1. DOM Elements
+======================================== */
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-navigation");
 
-// تشخیص زبان صفحه
+const navigationLinks = navigation
+    ? navigation.querySelectorAll('a[href^="#"]')
+    : [];
+
+const sections = document.querySelectorAll("main section[id]");
+
+const certificateButtons = document.querySelectorAll(
+    ".certificate-image-button"
+);
+
+
+/* ========================================
+   2. Language Settings
+======================================== */
+
 const isEnglish = document.documentElement.lang === "en";
 
-// بررسی وجود عناصر منو
+const menuLabels = {
+    open: isEnglish ? "Open menu" : "باز کردن منو",
+    close: isEnglish ? "Close menu" : "بستن منو"
+};
+
+
+/* ========================================
+   3. Mobile Navigation
+======================================== */
+
 if (menuToggle && navigation) {
 
-    const navigationLinks = navigation.querySelectorAll("a");
-
-    // بستن منو
-    function closeMenu() {
-        navigation.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute(
-            "aria-label",
-            isEnglish ? "Open menu" : "باز کردن منو"
-        );
-    }
-
-    // باز کردن منو
     function openMenu() {
         navigation.classList.add("active");
 
         menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute(
-            "aria-label",
-            isEnglish ? "Close menu" : "بستن منو"
-        );
+        menuToggle.setAttribute("aria-label", menuLabels.close);
     }
 
-    // هماهنگ‌سازی وضعیت اولیه منو
-    closeMenu();
 
-    // باز و بسته کردن منو
-    menuToggle.addEventListener("click", function () {
+    function closeMenu() {
+        navigation.classList.remove("active");
 
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", menuLabels.open);
+    }
+
+
+    function toggleMenu() {
         const isOpen = navigation.classList.contains("active");
 
         if (isOpen) {
@@ -45,81 +61,152 @@ if (menuToggle && navigation) {
         } else {
             openMenu();
         }
+    }
 
-    });
 
-    // بستن منو با انتخاب لینک
-    navigationLinks.forEach(function (link) {
+    // Toggle menu with button
+
+    menuToggle.addEventListener("click", toggleMenu);
+
+
+    // Close menu after clicking a navigation link
+
+    navigationLinks.forEach(link => {
 
         link.addEventListener("click", closeMenu);
 
     });
 
-    // بستن منو با کلید Escape
-    document.addEventListener("keydown", function (event) {
 
-        const isOpen = navigation.classList.contains("active");
+    // Close menu with Escape
 
-        if (event.key === "Escape" && isOpen) {
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" &&
+            navigation.classList.contains("active")) {
+
             closeMenu();
+
             menuToggle.focus();
+
         }
 
     });
 
-    // مدیریت تغییر اندازه صفحه
-    let previousWidth = window.innerWidth;
 
-    window.addEventListener("resize", function () {
+    // Close menu when clicking outside
 
-        const currentWidth = window.innerWidth;
+    document.addEventListener("click", event => {
 
-        if (previousWidth <= 768 && currentWidth > 768) {
+        const clickedInsideNavigation =
+            navigation.contains(event.target);
+
+        const clickedMenuButton =
+            menuToggle.contains(event.target);
+
+        if (
+            navigation.classList.contains("active") &&
+            !clickedInsideNavigation &&
+            !clickedMenuButton
+        ) {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // Close menu when returning to desktop layout
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 768) {
             closeMenu();
         }
 
-        previousWidth = currentWidth;
+    });
+
+}
+
+
+/* ========================================
+   4. Active Navigation Link
+======================================== */
+
+function setActiveLink(sectionId) {
+
+    navigationLinks.forEach(link => {
+
+        const targetId = link.getAttribute("href");
+
+        if (targetId === `#${sectionId}`) {
+
+            link.classList.add("active-link");
+
+            link.setAttribute("aria-current", "location");
+
+        } else {
+
+            link.classList.remove("active-link");
+
+            link.removeAttribute("aria-current");
+
+        }
 
     });
 
-    // تشخیص بخش فعال صفحه
-    const pageSections = document.querySelectorAll("main section[id]");
+}
 
-    function setActiveLink(sectionId) {
 
-        navigationLinks.forEach(function (link) {
+// Set initial active section
 
-            const isActive =
-                link.getAttribute("href") === "#" + sectionId;
+if (sections.length > 0) {
 
-            link.classList.toggle("active-link", isActive);
+    const initialSection = sections[0];
 
-        });
+    setActiveLink(initialSection.id);
 
-    }
 
-    // بررسی پشتیبانی مرورگر
+    // Use Intersection Observer when supported
+
     if ("IntersectionObserver" in window) {
 
         const sectionObserver = new IntersectionObserver(
-            function (entries) {
+            entries => {
 
-                entries.forEach(function (entry) {
+                const visibleSections = entries
+                    .filter(entry => entry.isIntersecting)
+                    .sort((a, b) => {
 
-                    if (entry.isIntersecting) {
-                        setActiveLink(entry.target.id);
-                    }
+                        return (
+                            b.intersectionRatio -
+                            a.intersectionRatio
+                        );
 
-                });
+                    });
+
+                if (visibleSections.length > 0) {
+
+                    setActiveLink(
+                        visibleSections[0].target.id
+                    );
+
+                }
 
             },
             {
-                rootMargin: "-30% 0px -60% 0px"
+                root: null,
+                rootMargin: "-25% 0px -55% 0px",
+                threshold: [0, 0.1, 0.25, 0.5, 0.75]
             }
         );
 
-        pageSections.forEach(function (section) {
+
+        sections.forEach(section => {
+
             sectionObserver.observe(section);
+
         });
 
     }
@@ -127,119 +214,268 @@ if (menuToggle && navigation) {
 }
 
 
-// بزرگ‌نمایی تصاویر گواهینامه‌ها
-const certificateImages = document.querySelectorAll(
-    ".certificate-images img"
-);
+/* ========================================
+   5. Certificate Image Modal
+======================================== */
 
-if (certificateImages.length > 0) {
+let imageModal = null;
+let modalImage = null;
+let modalCloseButton = null;
 
-    // ساخت پنجره نمایش تصویر
-    const imageModal = document.createElement("div");
+let lastFocusedElement = null;
+let previousBodyOverflow = "";
 
-    imageModal.className = "image-modal";
-    imageModal.setAttribute("role", "dialog");
-    imageModal.setAttribute("aria-modal", "true");
-    imageModal.setAttribute(
-        "aria-label",
-        isEnglish ? "Certificate image preview" : "نمایش تصویر گواهینامه"
-    );
 
-    imageModal.innerHTML = `
-        <button class="image-modal-close" aria-label="${isEnglish ? "Close image" : "بستن تصویر"}">
-            &times;
-        </button>
-        <img src="" alt="">
-    `;
+/* Create Modal */
 
-    document.body.appendChild(imageModal);
-    // غیرفعال کردن عناصر پس‌زمینه هنگام باز بودن پنجره
-    const backgroundElements = Array.from(document.body.children)
-        .filter(element => element !== imageModal);
+function createImageModal() {
 
-    const previousInertStates = backgroundElements.map(
-        element => element.inert
-    );
-
-    const modalImage = imageModal.querySelector("img");
-    const closeButton = imageModal.querySelector(".image-modal-close");
-    let previouslyFocusedImage = null;
-
-    // باز کردن تصویر
-    certificateImages.forEach(function (image) {
-
-        image.style.cursor = "zoom-in";
-        image.setAttribute("tabindex", "0");
-        image.setAttribute("role", "button");
-        image.setAttribute(
-            "aria-label",
-            isEnglish ? "View certificate image" : "نمایش بزرگ تصویر گواهینامه"
-        );
-
-        function openImage() {
-            previouslyFocusedImage = image;
-            modalImage.src = image.src;
-            modalImage.alt = image.alt;
-
-            imageModal.classList.add("active");
-            backgroundElements.forEach(function (element) {
-                element.inert = true;
-            });
-            closeButton.focus();
-        }
-
-        image.addEventListener("click", openImage);
-
-        image.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                openImage();
-            }
-        });
-
-    });
-
-    // بستن پنجره
-    function closeImage() {
-        imageModal.classList.remove("active");
-        modalImage.src = "";
-
-        // بازگرداندن وضعیت قبلی عناصر پس‌زمینه
-        backgroundElements.forEach(function (element, index) {
-            element.inert = previousInertStates[index];
-        });
-
-        if (previouslyFocusedImage) {
-            previouslyFocusedImage.focus();
-        }
+    if (imageModal) {
+        return;
     }
 
-    closeButton.addEventListener("click", closeImage);
-    // نگه داشتن فوکوس داخل پنجره تصویر
-    imageModal.addEventListener("keydown", function (event) {
+    // Main modal
 
-        if (event.key === "Tab") {
-            event.preventDefault();
-            closeButton.focus();
-        }
+    imageModal = document.createElement("div");
 
-    });
+    imageModal.className = "image-modal";
 
-    // بستن با کلیک روی پس‌زمینه
-    imageModal.addEventListener("click", function (event) {
+    imageModal.setAttribute("role", "dialog");
+    imageModal.setAttribute("aria-modal", "true");
+
+    imageModal.setAttribute(
+        "aria-label",
+        isEnglish
+            ? "Certificate image preview"
+            : "نمایش تصویر گواهینامه"
+    );
+
+
+    // Close button
+
+    modalCloseButton = document.createElement("button");
+
+    modalCloseButton.className = "image-modal-close";
+
+    modalCloseButton.type = "button";
+
+    modalCloseButton.textContent = "×";
+
+    modalCloseButton.setAttribute(
+        "aria-label",
+        isEnglish ? "Close image" : "بستن تصویر"
+    );
+
+
+    // Preview image
+
+    modalImage = document.createElement("img");
+
+    modalImage.alt = "";
+
+
+    // Add elements to modal
+
+    imageModal.append(
+        modalCloseButton,
+        modalImage
+    );
+
+
+    // Add modal to document
+
+    document.body.appendChild(imageModal);
+
+
+    // Close button event
+
+    modalCloseButton.addEventListener(
+        "click",
+        closeImageModal
+    );
+
+
+    // Close when clicking the backdrop
+
+    imageModal.addEventListener("click", event => {
+
         if (event.target === imageModal) {
-            closeImage();
+
+            closeImageModal();
+
         }
+
     });
 
-    // بستن با Escape
-    document.addEventListener("keydown", function (event) {
-        if (
-            event.key === "Escape" &&
-            imageModal.classList.contains("active")
-        ) {
-            closeImage();
-        }
+}
+
+
+/* Open Modal */
+
+function openImageModal(button) {
+
+    if (!button) {
+        return;
+    }
+
+    const image = button.querySelector("img");
+
+    if (!image) {
+        return;
+    }
+
+    createImageModal();
+
+
+    // Remember the previously focused element
+
+    lastFocusedElement = button;
+
+
+    // Save current body overflow
+
+    previousBodyOverflow = document.body.style.overflow;
+
+
+    // Set image source and alternative text
+
+    modalImage.src = image.currentSrc || image.src;
+
+    modalImage.alt = image.alt;
+
+
+    // Prevent background scrolling
+
+    document.body.style.overflow = "hidden";
+
+
+    // Show modal
+
+    imageModal.classList.add("active");
+
+
+    // Move keyboard focus to close button
+
+    modalCloseButton.focus();
+
+}
+
+
+/* Close Modal */
+
+function closeImageModal() {
+
+    if (!imageModal ||
+        !imageModal.classList.contains("active")) {
+
+        return;
+    }
+
+
+    // Hide modal
+
+    imageModal.classList.remove("active");
+
+
+    // Restore body scrolling
+
+    document.body.style.overflow = previousBodyOverflow;
+
+
+    // Clear image source after closing
+
+    modalImage.removeAttribute("src");
+
+    modalImage.alt = "";
+
+
+    // Restore focus to the original button
+
+    if (
+        lastFocusedElement &&
+        document.contains(lastFocusedElement)
+    ) {
+
+        lastFocusedElement.focus();
+
+    }
+
+    lastFocusedElement = null;
+
+}
+
+
+/* ========================================
+   6. Certificate Modal Events
+======================================== */
+
+// Open certificate images
+
+certificateButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        openImageModal(button);
+
     });
+
+});
+
+
+// Close modal with Escape
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        imageModal &&
+        imageModal.classList.contains("active")
+    ) {
+
+        closeImageModal();
+
+    }
+
+});
+
+
+// Keep keyboard focus inside the modal
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key !== "Tab" ||
+        !imageModal ||
+        !imageModal.classList.contains("active")
+    ) {
+
+        return;
+    }
+
+    // The close button is currently the only focusable
+    // interactive element inside the modal.
+
+    event.preventDefault();
+
+    modalCloseButton.focus();
+
+});
+
+
+/* ========================================
+   7. Initial Accessibility Attributes
+======================================== */
+
+if (menuToggle && navigation) {
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        menuLabels.open
+    );
 
 }
