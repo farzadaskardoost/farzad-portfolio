@@ -357,7 +357,7 @@ nav a:focus-visible,
 }
 
 .about-content ul {
-    padding-right: 24px;
+    padding-inline-start: 24px;
 }
 
 .about-content li {
@@ -1148,7 +1148,7 @@ footer p:last-child {
 /* Certificate Information */
 
 .certificate-item ul {
-    padding-right: 20px;
+    padding-inline-start: 20px;
     margin-bottom: 20px;
 }
 
