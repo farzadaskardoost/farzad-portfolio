@@ -200,6 +200,15 @@ if (certificateImages.length > 0) {
     }
 
     closeButton.addEventListener("click", closeImage);
+    // نگه داشتن فوکوس داخل پنجره تصویر
+    imageModal.addEventListener("keydown", function (event) {
+
+        if (event.key === "Tab") {
+            event.preventDefault();
+            closeButton.focus();
+        }
+
+    });
 
     // بستن با کلیک روی پس‌زمینه
     imageModal.addEventListener("click", function (event) {
