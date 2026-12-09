@@ -358,8 +358,9 @@ body {
 }
 
 
+
 /* ========================================
-   5. Hero Section
+   5. Hero Section - Modern Design
 ======================================== */
 
 #home {
@@ -371,18 +372,38 @@ body {
     justify-content: center;
 
     min-height: min(760px, 82vh);
-    padding: 110px 7%;
+    min-height: min(760px, 82svh);
+
+    padding: clamp(90px, 10vw, 130px) 7%;
 
     overflow: hidden;
 
-    background:
-        radial-gradient(ellipse at 15% 15%,
-            rgba(39, 139, 220, 0.25),
+    background-color: #101c30;
+
+    background-image:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(46, 139, 218, 0.20),
+            transparent 55%),
+        radial-gradient(ellipse at 12% 22%,
+            rgba(25, 117, 190, 0.24),
             transparent 38%),
         radial-gradient(ellipse at 90% 85%,
-            rgba(36, 103, 174, 0.22),
-            transparent 35%),
-        linear-gradient(135deg, #101c30 0%, #172b46 55%, #10243d 100%);
+            rgba(35, 91, 157, 0.24),
+            transparent 40%),
+        repeating-linear-gradient(90deg,
+            rgba(255, 255, 255, 0.018) 0,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 70px),
+        repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, 0.018) 0,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 70px),
+        linear-gradient(135deg,
+            #101c30 0%,
+            #172d49 50%,
+            #10243d 100%);
 
     text-align: center;
 }
@@ -394,7 +415,7 @@ body {
     position: absolute;
     z-index: -1;
 
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(160, 207, 245, 0.12);
     border-radius: 50%;
 
     content: "";
@@ -402,75 +423,208 @@ body {
 }
 
 #home::before {
-    width: 440px;
-    height: 440px;
+    width: clamp(300px, 45vw, 560px);
+    aspect-ratio: 1;
 
-    inset-inline-start: -190px;
-    top: -170px;
+    inset-inline-start: -220px;
+    top: -240px;
+
+    background:
+        radial-gradient(circle,
+            rgba(67, 151, 218, 0.09),
+            transparent 68%);
+
+    box-shadow:
+        0 0 80px rgba(49, 133, 201, 0.06),
+        inset 0 0 60px rgba(49, 133, 201, 0.04);
 }
 
 #home::after {
-    width: 320px;
-    height: 320px;
+    width: clamp(240px, 32vw, 400px);
+    aspect-ratio: 1;
 
-    inset-inline-end: -120px;
-    bottom: -150px;
+    inset-inline-end: -160px;
+    bottom: -190px;
+
+    background:
+        radial-gradient(circle,
+            rgba(70, 145, 207, 0.08),
+            transparent 70%);
+
+    box-shadow:
+        0 0 70px rgba(49, 133, 201, 0.05),
+        inset 0 0 50px rgba(49, 133, 201, 0.04);
 }
 
 /* Hero Content */
 
 .intro {
+    position: relative;
+    z-index: 1;
+
     width: 100%;
-    max-width: 850px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
+/* Intro Label */
+
 .intro-label {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    padding: 7px 18px;
-    margin-bottom: 22px;
+    padding: 8px 19px;
+    margin-bottom: 25px;
 
-    background-color: rgba(75, 167, 235, 0.13);
-    color: #9ed7ff;
+    background-color: rgba(91, 174, 235, 0.11);
+    color: #a9dcff;
 
-    border: 1px solid rgba(135, 200, 248, 0.25);
-    border-radius: 30px;
+    border: 1px solid rgba(151, 207, 249, 0.25);
+    border-radius: 50px;
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: 0.2px;
 }
 
+/* Main Heading */
+
 .intro h1 {
-    margin: 8px 0 14px;
+    max-width: 900px;
+    margin: 8px auto 16px;
 
     color: #ffffff;
 
-    font-size: clamp(32px, 4.5vw, 54px);
-    font-weight: 800;
-    line-height: 1.55;
-    letter-spacing: -1px;
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 850;
+    line-height: 1.5;
+    letter-spacing: -1.2px;
+
+    text-wrap: balance;
+
+    text-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.16);
 }
+
+/* Secondary Heading */
 
 .intro h2 {
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 
-    color: #8ccfff;
+    color: #91d0ff;
 
-    font-size: clamp(19px, 2.5vw, 27px);
-    font-weight: 600;
+    font-size: clamp(19px, 2.5vw, 29px);
+    font-weight: 650;
     line-height: 1.8;
+
+    text-wrap: balance;
 }
+
+/* Description */
 
 .intro>p:not(.intro-label) {
     max-width: 720px;
     margin: 0 auto;
 
-    color: #d0dceb;
+    color: #d3e1ef;
 
     font-size: 16px;
-    line-height: 2.2;
+    font-weight: 400;
+    line-height: 2.25;
+
+    text-wrap: pretty;
+}
+
+
+/* ========================================
+   6. Hero Buttons - Modern Interaction
+======================================== */
+
+.buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.buttons a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 145px;
+    min-height: 52px;
+    padding: 12px 29px;
+
+    background: linear-gradient(135deg,
+            #0878c9,
+            #1590e8);
+
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 7px 20px rgba(0, 113, 197, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.buttons a:hover {
+    background: linear-gradient(135deg,
+            #138ce0,
+            #27a0f4);
+
+    border-color: rgba(255, 255, 255, 0.28);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 13px 28px rgba(0, 113, 197, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Secondary Button */
+
+.buttons a:last-child {
+    background: rgba(255, 255, 255, 0.035);
+    color: #ffffff;
+
+    border: 1px solid rgba(196, 221, 243, 0.38);
+
+    box-shadow: none;
+
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.buttons a:last-child:hover {
+    background: rgba(255, 255, 255, 0.11);
+
+    border-color: rgba(255, 255, 255, 0.75);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.12);
 }
 
 
