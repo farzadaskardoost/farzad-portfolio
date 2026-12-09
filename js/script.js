@@ -153,6 +153,13 @@ if (certificateImages.length > 0) {
     `;
 
     document.body.appendChild(imageModal);
+    // غیرفعال کردن عناصر پس‌زمینه هنگام باز بودن پنجره
+    const backgroundElements = Array.from(document.body.children)
+        .filter(element => element !== imageModal);
+
+    const previousInertStates = backgroundElements.map(
+        element => element.inert
+    );
 
     const modalImage = imageModal.querySelector("img");
     const closeButton = imageModal.querySelector(".image-modal-close");
@@ -175,6 +182,9 @@ if (certificateImages.length > 0) {
             modalImage.alt = image.alt;
 
             imageModal.classList.add("active");
+            backgroundElements.forEach(function (element) {
+                element.inert = true;
+            });
             closeButton.focus();
         }
 
@@ -193,6 +203,11 @@ if (certificateImages.length > 0) {
     function closeImage() {
         imageModal.classList.remove("active");
         modalImage.src = "";
+
+        // بازگرداندن وضعیت قبلی عناصر پس‌زمینه
+        backgroundElements.forEach(function (element, index) {
+            element.inert = previousInertStates[index];
+        });
 
         if (previouslyFocusedImage) {
             previouslyFocusedImage.focus();
