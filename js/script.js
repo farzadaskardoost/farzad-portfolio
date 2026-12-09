@@ -2,6 +2,9 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-navigation");
 
+// تشخیص زبان صفحه
+const isEnglish = document.documentElement.lang === "en";
+
 // بررسی وجود عناصر منو
 if (menuToggle && navigation) {
 
@@ -12,7 +15,10 @@ if (menuToggle && navigation) {
         navigation.classList.remove("active");
 
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "باز کردن منو");
+        menuToggle.setAttribute(
+            "aria-label",
+            isEnglish ? "Open menu" : "باز کردن منو"
+        );
     }
 
     // باز کردن منو
@@ -20,7 +26,10 @@ if (menuToggle && navigation) {
         navigation.classList.add("active");
 
         menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute("aria-label", "بستن منو");
+        menuToggle.setAttribute(
+            "aria-label",
+            isEnglish ? "Close menu" : "بستن منو"
+        );
     }
 
     // هماهنگ‌سازی وضعیت اولیه منو
