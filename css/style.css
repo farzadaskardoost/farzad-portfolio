@@ -774,45 +774,221 @@ body {
 }
 
 
+
 /* ========================================
-   8. About Section
+   8. About Section - Modern Editorial Design
 ======================================== */
 
-.about-content {
-    max-width: 900px;
+#about {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 95% 10%,
+            rgba(8, 120, 201, 0.055),
+            transparent 38%),
+        linear-gradient(180deg,
+            #ffffff 0%,
+            #f8fbfe 100%);
 }
+
+.about-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    padding: clamp(28px, 5vw, 58px);
+
+    background: rgba(255, 255, 255, 0.88);
+
+    border: 1px solid rgba(210, 224, 238, 0.85);
+    border-radius: 26px;
+
+    box-shadow:
+        0 18px 55px rgba(16, 35, 58, 0.055),
+        0 3px 12px rgba(16, 35, 58, 0.025);
+
+    overflow: hidden;
+}
+
+/* Decorative Accent */
+
+.about-content::before {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #0878c9 25%,
+            #65b9f4 75%,
+            transparent);
+
+    content: "";
+}
+
+/* About Heading */
+
+.about-content h2 {
+    margin-bottom: 25px;
+
+    color: var(--navy);
+
+    font-size: clamp(27px, 3vw, 35px);
+    font-weight: 850;
+    line-height: 1.6;
+
+    letter-spacing: -0.5px;
+}
+
+.about-content h2::after {
+    width: 62px;
+    height: 4px;
+    margin-top: 14px;
+
+    background: linear-gradient(90deg,
+            var(--primary),
+            #70c3fa);
+
+    border-radius: 10px;
+
+    content: "";
+}
+
+/* About Paragraphs */
 
 .about-content>p {
-    text-align: justify;
+    max-width: 850px;
+    margin-bottom: 17px;
+
+    color: #536477;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 2.35;
+
+    text-align: start;
+
+    text-wrap: pretty;
 }
+
+.about-content>p:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Interests Heading */
 
 .about-content h3 {
-    margin: 34px 0 16px;
+    display: flex;
+    align-items: center;
 
-    color: var(--primary-dark);
+    gap: 12px;
 
-    font-size: 20px;
+    margin: 38px 0 20px;
+
+    color: var(--navy);
+
+    font-size: 19px;
     font-weight: 800;
+    line-height: 1.8;
 }
+
+.about-content h3::before {
+    flex-shrink: 0;
+
+    width: 4px;
+    height: 25px;
+
+    background: linear-gradient(180deg,
+            var(--primary),
+            #75c3f5);
+
+    border-radius: 5px;
+
+    content: "";
+}
+
+/* Interests List */
 
 .about-content ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 12px 28px;
+    gap: 13px;
 
-    padding-inline-start: 22px;
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
 }
 
 .about-content li {
-    padding-inline-start: 4px;
+    position: relative;
 
-    color: var(--text-secondary);
-    line-height: 2;
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 65px;
+
+    padding: 13px 17px;
+
+    background: linear-gradient(135deg,
+            #f5f9fd,
+            #ffffff);
+
+    border: 1px solid #e4edf5;
+    border-radius: 12px;
+
+    color: #526477;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.9;
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
 }
 
-.about-content li::marker {
-    color: var(--primary);
+/* Interest Indicator */
+
+.about-content li::before {
+    flex-shrink: 0;
+
+    width: 8px;
+    height: 8px;
+
+    margin-inline-end: 12px;
+
+    background-color: var(--primary);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 4px rgba(8, 120, 201, 0.09);
+
+    content: "";
+}
+
+/* Interest Hover */
+
+.about-content li:hover {
+    background: #ffffff;
+
+    border-color: #c5def1;
+
+    box-shadow:
+        0 7px 20px rgba(16, 65, 105, 0.06);
+
+    transform: translateY(-3px);
 }
 
 
