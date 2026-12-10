@@ -130,6 +130,7 @@ if (menuToggle && navigation) {
 }
 
 
+
 /* ========================================
    4. Active Navigation Link
 ======================================== */
@@ -143,13 +144,11 @@ function setActiveLink(sectionId) {
         if (targetId === `#${sectionId}`) {
 
             link.classList.add("active-link");
-
             link.setAttribute("aria-current", "location");
 
         } else {
 
             link.classList.remove("active-link");
-
             link.removeAttribute("aria-current");
 
         }
@@ -159,38 +158,45 @@ function setActiveLink(sectionId) {
 }
 
 
-// Set initial active section
+// Set initial active section based on URL hash
 
 if (sections.length > 0) {
 
-    const initialSection = sections[0];
+    const initialSection =
+        Array.from(sections).find(
+            section => section.id === window.location.hash.slice(1)
+        ) || sections[0];
 
     setActiveLink(initialSection.id);
 
 
-    // Use Intersection Observer when supported
-
     if ("IntersectionObserver" in window) {
+
+        const sectionVisibility = new Map();
 
         const sectionObserver = new IntersectionObserver(
             entries => {
 
-                const visibleSections = entries
-                    .filter(entry => entry.isIntersecting)
-                    .sort((a, b) => {
+                entries.forEach(entry => {
 
-                        return (
-                            b.intersectionRatio -
-                            a.intersectionRatio
-                        );
-
+                    sectionVisibility.set(entry.target.id, {
+                        isIntersecting: entry.isIntersecting,
+                        intersectionRatio: entry.intersectionRatio
                     });
+
+                });
+
+                const visibleSections = Array.from(
+                    sectionVisibility.entries()
+                )
+                    .filter(([, state]) => state.isIntersecting)
+                    .sort((a, b) =>
+                        b[1].intersectionRatio - a[1].intersectionRatio
+                    );
 
                 if (visibleSections.length > 0) {
 
-                    setActiveLink(
-                        visibleSections[0].target.id
-                    );
+                    setActiveLink(visibleSections[0][0]);
 
                 }
 
@@ -204,15 +210,12 @@ if (sections.length > 0) {
 
 
         sections.forEach(section => {
-
             sectionObserver.observe(section);
-
         });
 
     }
 
 }
-
 
 /* ========================================
    5. Certificate Image Modal
