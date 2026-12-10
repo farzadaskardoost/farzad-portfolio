@@ -629,66 +629,6 @@ body {
 
 
 /* ========================================
-   6. Hero Buttons
-======================================== */
-
-.buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    gap: 15px;
-    margin-top: 36px;
-}
-
-.buttons a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 48px;
-    padding: 11px 27px;
-
-    background-color: var(--primary);
-    color: #ffffff;
-
-    border: 1px solid var(--primary);
-    border-radius: 11px;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    text-decoration: none;
-
-    transition:
-        background-color var(--transition),
-        border-color var(--transition),
-        transform var(--transition),
-        box-shadow var(--transition);
-}
-
-.buttons a:hover {
-    background-color: #1590e8;
-    border-color: #1590e8;
-
-    transform: translateY(-3px);
-    box-shadow: 0 9px 24px rgba(0, 120, 210, 0.28);
-}
-
-.buttons a:last-child {
-    background-color: transparent;
-    border-color: rgba(255, 255, 255, 0.38);
-}
-
-.buttons a:last-child:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: #ffffff;
-    box-shadow: none;
-}
-
-
-/* ========================================
    7. Common Section Settings
 ======================================== */
 
