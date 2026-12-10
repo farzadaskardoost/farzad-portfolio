@@ -224,6 +224,7 @@ let modalCloseButton = null;
 
 let lastFocusedElement = null;
 let previousBodyOverflow = "";
+let previouslyInertElements = [];
 
 
 /* Create Modal */
@@ -326,36 +327,41 @@ function openImageModal(button) {
 
     createImageModal();
 
-
     // Remember the previously focused element
-
     lastFocusedElement = button;
 
-
     // Save current body overflow
-
     previousBodyOverflow = document.body.style.overflow;
 
-
     // Set image source and alternative text
-
     modalImage.src = image.currentSrc || image.src;
-
     modalImage.alt = image.alt;
 
-
     // Prevent background scrolling
-
     document.body.style.overflow = "hidden";
 
+    // Disable interaction with background content
+    previouslyInertElements = [];
+
+    Array.from(document.body.children).forEach(element => {
+
+        if (element !== imageModal) {
+
+            previouslyInertElements.push({
+                element: element,
+                wasInert: element.inert
+            });
+
+            element.inert = true;
+
+        }
+
+    });
 
     // Show modal
-
     imageModal.classList.add("active");
 
-
     // Move keyboard focus to close button
-
     modalCloseButton.focus();
 
 }
@@ -365,32 +371,33 @@ function openImageModal(button) {
 
 function closeImageModal() {
 
-    if (!imageModal ||
-        !imageModal.classList.contains("active")) {
-
+    if (
+        !imageModal ||
+        !imageModal.classList.contains("active")
+    ) {
         return;
     }
 
-
     // Hide modal
-
     imageModal.classList.remove("active");
 
-
-    // Restore body scrolling
-
+    // Restore background scrolling
     document.body.style.overflow = previousBodyOverflow;
 
+    // Restore previous inert states
+    previouslyInertElements.forEach(item => {
+
+        item.element.inert = item.wasInert;
+
+    });
+
+    previouslyInertElements = [];
 
     // Clear image source after closing
-
     modalImage.removeAttribute("src");
-
     modalImage.alt = "";
 
-
     // Restore focus to the original button
-
     if (
         lastFocusedElement &&
         document.contains(lastFocusedElement)
