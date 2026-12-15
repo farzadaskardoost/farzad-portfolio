@@ -15,6 +15,20 @@
 - رعایت اصول اولیه دسترس‌پذیری
 - ساختار معنایی و استاندارد HTML
 
+## پروژه‌های نمونه‌کار
+
+### روزنگار | مدیریت وظایف
+
+یک برنامه مدیریت وظایف تحت وب با امکاناتی مانند اولویت‌بندی، دسته‌بندی، جست‌وجو، تقویم شمسی، یادداشت، زیر‌وظیفه، سطل زباله و پشتیبان‌گیری.
+
+- [مشاهده نسخه آنلاین](https://farzadaskardoost.github.io/rooznegar/)
+- [مشاهده مخزن GitHub](https://github.com/farzadaskardoost/rooznegar)
+
+## نسخه‌های زبان
+
+- نسخه فارسی: [صفحه اصلی](https://farzadaskardoost.github.io/farzad-portfolio/)
+- نسخه انگلیسی: [English Version](https://farzadaskardoost.github.io/farzad-portfolio/en/)
+- 
 ## فناوری‌های استفاده‌شده
 
 - HTML5
