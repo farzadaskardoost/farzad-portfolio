@@ -28,7 +28,7 @@
 
 - نسخه فارسی: [صفحه اصلی](https://farzadaskardoost.github.io/farzad-portfolio/)
 - نسخه انگلیسی: [English Version](https://farzadaskardoost.github.io/farzad-portfolio/en/)
-- 
+
 ## فناوری‌های استفاده‌شده
 
 - HTML5
