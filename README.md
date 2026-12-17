@@ -1,66 +1,81 @@
 # وب‌سایت شخصی فرزاد عسکردوست
 
-این پروژه وب‌سایت شخصی من است که با هدف معرفی خودم، نمایش مهارت‌ها و ارائه پروژه‌های آموزشی در حوزه برنامه‌نویسی و طراحی وب ساخته شده است.
+وب‌سایت شخصی و نمونه‌کار فرزاد عسکردوست؛ دانش‌آموز رشته شبکه و نرم‌افزار رایانه و علاقه‌مند به برنامه‌نویسی و توسعه وب.
 
 ## مشاهده وب‌سایت
 
-[مشاهده وب‌سایت شخصی](https://farzadaskardoost.github.io/farzad-portfolio/)
+- [نسخه فارسی](https://farzadaskardoost.github.io/farzad-portfolio/)
+- [English version](https://farzadaskardoost.github.io/farzad-portfolio/en/)
 
-## امکانات پروژه
-
-- طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
-- پشتیبانی از زبان فارسی و چیدمان راست‌چین
-- منوی تعاملی در نسخه موبایل
-- نمایش بخش فعال هنگام پیمایش صفحه
-- رعایت اصول اولیه دسترس‌پذیری
-- ساختار معنایی و استاندارد HTML
-
-## پروژه‌های نمونه‌کار
+## پروژه‌های معرفی‌شده
 
 ### روزنگار | مدیریت وظایف
 
-یک برنامه مدیریت وظایف تحت وب با امکاناتی مانند اولویت‌بندی، دسته‌بندی، جست‌وجو، تقویم شمسی، یادداشت، زیر‌وظیفه، سطل زباله و پشتیبان‌گیری.
+برنامه فارسی مدیریت وظایف با قابلیت‌هایی مانند ایجاد، ویرایش و حذف وظایف، اولویت و دسته‌بندی، جست‌وجو و فیلتر، تقویم شمسی، یادداشت و زیر‌وظیفه، سطل زباله و پشتیبان‌گیری و بازیابی.
 
-- [مشاهده نسخه آنلاین](https://farzadaskardoost.github.io/rooznegar/)
-- [مشاهده مخزن GitHub](https://github.com/farzadaskardoost/rooznegar)
+- [نسخه آنلاین](https://farzadaskardoost.github.io/rooznegar/)
+- [مخزن GitHub](https://github.com/farzadaskardoost/rooznegar)
 
-## نسخه‌های زبان
+### وب‌سایت شخصی
 
-- نسخه فارسی: [صفحه اصلی](https://farzadaskardoost.github.io/farzad-portfolio/)
-- نسخه انگلیسی: [English Version](https://farzadaskardoost.github.io/farzad-portfolio/en/)
+وب‌سایت واکنش‌گرا برای معرفی مهارت‌ها، پروژه‌ها و گواهینامه‌ها، با محتوای فارسی و انگلیسی.
 
-## فناوری‌های استفاده‌شده
+- [نسخه آنلاین](https://farzadaskardoost.github.io/farzad-portfolio/)
+- [مخزن GitHub](https://github.com/farzadaskardoost/farzad-portfolio)
+
+## فناوری‌ها
 
 - HTML5
 - CSS3
 - JavaScript
+- Python (مبانی)
+- Git و GitHub (آشنایی اولیه)
 
-## ساختار فایل‌های پروژه
+## امکانات وب‌سایت
+
+- نسخه فارسی راست‌چین و نسخه انگلیسی
+- طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
+- منوی تعاملی موبایل
+- مشخص‌کردن بخش فعال هنگام پیمایش
+- نمایش تصاویر گواهینامه‌ها در پنجره پیش‌نمایش
+- متادیتای پایه و فایل‌های `robots.txt` و `sitemap.xml`
+- رعایت اصول اولیه دسترس‌پذیری
+
+## ساختار پروژه
 
 ```text
 farzad-portfolio/
 ├── index.html
+├── en/
+│   └── index.html
 ├── css/
 │   └── style.css
 ├── js/
 │   └── script.js
+├── ai-juniora.jpg
+├── algorithm-en.jpg
+├── algorithm-fa.jpg
+├── python-en.jpg
+├── python-fa.jpg
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
+├── google221eb9f51ddce42e.html
+├── Vazirmatn[wght].woff2
 └── README.md
 ```
 
-## نحوه اجرای پروژه
+## اجرای محلی
 
-۱. مخزن پروژه را دانلود کنید.
+۱. مخزن را دریافت یا Clone کنید.
 
-۲. پوشه پروژه را در سیستم خود باز کنید.
+۲. پوشه پروژه را در ویرایشگر کد باز کنید.
 
-۳. فایل `index.html` را با مرورگر اجرا کنید.
+۳. فایل `index.html` را با مرورگر اجرا کنید. برای تجربه بهتر توسعه می‌توانید از افزونه Live Server در VS Code استفاده کنید.
 
-## درباره من
+## توسعه‌دهنده
 
-من دانش‌آموز رشته شبکه و نرم‌افزار رایانه هستم و در مسیر یادگیری توسعه وب قرار دارم.
+**Farzad Askardoost**
 
-هدف من یادگیری اصولی برنامه‌نویسی، ساخت پروژه‌های واقعی و توسعه مهارت‌های فنی است.
-
----
-
-ساخته‌شده توسط Farzad Askardoost
+- [GitHub](https://github.com/farzadaskardoost)
+- [LinkedIn](https://www.linkedin.com/in/farzad-askardoost-a89677445)
